@@ -172,18 +172,47 @@ document.addEventListener("DOMContentLoaded", () => {
   syncProgressUI();
 
   /* ---------------------------------------------------------
-     4. Reveal Key Panels (Soal 1..4)
+     4. Reveal Key Panels (Soal 1..4) & Global Mode Kunci
      --------------------------------------------------------- */
+  const keyModeBtn = document.getElementById("key-mode-toggle");
+
+  function setRevealState(q, open) {
+    const btn = document.getElementById(`reveal-q${q}-btn`);
+    const panel = document.getElementById(`reveal-q${q}-panel`);
+    if (!btn || !panel) return;
+    btn.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open;
+  }
+
+  function syncKeyModeButton() {
+    if (!keyModeBtn) return;
+    const allOpen = [1, 2, 3, 4].every((q) => {
+      const btn = document.getElementById(`reveal-q${q}-btn`);
+      return btn && btn.getAttribute("aria-expanded") === "true";
+    });
+    keyModeBtn.setAttribute("aria-pressed", String(allOpen));
+    keyModeBtn.textContent = allOpen ? "Mode Kunci: Aktif" : "Mode Kunci: Mati";
+  }
+
   [1, 2, 3, 4].forEach((q) => {
     const btn = document.getElementById(`reveal-q${q}-btn`);
     const panel = document.getElementById(`reveal-q${q}-panel`);
     if (!btn || !panel) return;
     btn.addEventListener("click", () => {
       const isExpanded = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!isExpanded));
-      panel.hidden = isExpanded;
+      setRevealState(q, !isExpanded);
+      syncKeyModeButton();
     });
   });
+
+  if (keyModeBtn) {
+    keyModeBtn.addEventListener("click", () => {
+      const isActive = keyModeBtn.getAttribute("aria-pressed") === "true";
+      const nextState = !isActive;
+      [1, 2, 3, 4].forEach((q) => setRevealState(q, nextState));
+      syncKeyModeButton();
+    });
+  }
 
   /* ---------------------------------------------------------
      5. SOAL 1: Candidate Key Quiz, Closure Simulator & 27 Superkey Explorer

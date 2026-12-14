@@ -31,6 +31,7 @@
             <button type="button" class="btn btn-sm" id="progress-reset">Reset Progres</button>
           </div>
 
+          <button type="button" class="btn btn-primary" id="key-mode-toggle" aria-pressed="false">Mode Kunci: Mati</button>
           <button type="button" class="btn" id="theme-toggle" aria-pressed="false">Mode Gelap</button>
         </div>
       </div>
@@ -109,6 +110,13 @@
           <button type="button" class="btn" id="reveal-q1-btn" aria-expanded="false" aria-controls="reveal-q1-panel">Lihat Kunci Jawaban Siap Tulis (Soal 1)</button>
         </div>
         <div class="answer-panel" id="reveal-q1-panel" hidden>
+          <h4>Panduan Pemula (Dari Nol)</h4>
+          <p>Bayangkan <code>R = (A, B, C, D, E)</code> adalah sebuah tabel dengan 5 kolom. Tanda panah <code>A &rarr; BC</code> (Functional Dependency) artinya: <strong>jika kita tahu nilai kolom A, kita pasti tahu nilai kolom B dan C</strong>. Istilah penting:</p>
+          <ul class="step-ol">
+            <li><strong>Closure (<code>X<sup>+</sup></code>):</strong> Semua kolom yang bisa kita tebak jika modal awal kita adalah himpunan kolom <code>X</code>.</li>
+            <li><strong>Superkey:</strong> Himpunan kolom yang closure-nya berhasil menebak <strong>semua 5 kolom</strong> (<code>{A, B, C, D, E}</code>).</li>
+            <li><strong>Candidate Key (CK):</strong> Superkey yang <strong>paling kecil (minimal)</strong>, artinya tidak ada satu pun kolom di dalamnya yang bisa dibuang.</li>
+          </ul>
           <h4>Langkah 1: Klasifikasi L / M / R / N</h4>
           <p>Semua atribut (<code>A, B, C, D, E</code>) muncul di sisi kiri dan sisi kanan FD, sehingga <code>L = &empty;</code>, <code>R = &empty;</code>, <code>N = &empty;</code>, dan <code>M = {A, B, C, D, E}</code>.</p>
           <h4>Langkah 2: Uji 1-Atribut dan 2-Atribut</h4>
@@ -164,6 +172,8 @@
           <button type="button" class="btn" id="reveal-q2-btn" aria-expanded="false" aria-controls="reveal-q2-panel">Lihat Kunci Jawaban Siap Tulis (Soal 2)</button>
         </div>
         <div class="answer-panel" id="reveal-q2-panel" hidden>
+          <h4>Panduan Pemula (Dari Nol)</h4>
+          <p>Dalam pembuktian formal, <code>t<sub>1</sub></code> dan <code>t<sub>2</sub></code> adalah <strong>dua baris sembarang</strong> di dalam tabel <code>r(R)</code>. Penulisan <code>t<sub>1</sub>[&alpha;] = t<sub>2</sub>[&alpha;]</code> artinya: <em>baris 1 dan baris 2 punya nilai yang sama pada kolom &alpha;</em>. Aturan <code>&alpha; &rarr; &beta;</code> berarti: setiap kali dua baris sama di kolom <code>&alpha;</code>, keduanya <strong>wajib</strong> sama juga di kolom <code>&beta;</code>.</p>
           <div class="split-grid">
             <div>
               <h4>2a. Bukti Aturan Augmentation</h4>
@@ -281,6 +291,12 @@
           <button type="button" class="btn" id="reveal-q3-btn" aria-expanded="false" aria-controls="reveal-q3-panel">Lihat Kunci Jawaban Siap Tulis (Soal 3)</button>
         </div>
         <div class="answer-panel" id="reveal-q3-panel" hidden>
+          <h4>Panduan Pemula (Dari Nol)</h4>
+          <p><strong>Dekomposisi</strong> artinya memecah 1 tabel besar <code>R</code> menjadi 2 tabel kecil <code>R1</code> dan <code>R2</code>. Ada dua syarat agar pemecahan tabel dianggap bagus:</p>
+          <ul class="step-ol">
+            <li><strong>Lossless:</strong> Saat <code>R1</code> dan <code>R2</code> digabung kembali (JOIN), datanya persis sama seperti tabel awal, tidak muncul baris palsu. Cara cek paling cepat untuk 2 tabel: cari kolom irisan (<code>R1 &cap; R2</code>), lalu hitung closure-nya. Jika closure irisan mencakup semua kolom <code>R1</code> atau <code>R2</code>, maka Lossless.</li>
+            <li><strong>Dependency Preservation:</strong> Semua aturan panah (FD) di tabel awal masih bisa dicek di <code>R1</code> atau <code>R2</code> tanpa perlu menggabungkan tabel lagi.</li>
+          </ul>
           <h4>3a. Uji Lossless [Bobot 4%]</h4>
           <p>Syarat gabungan atribut terpenuhi: <code>R1 &cup; R2 = {A,B,C,D} &cup; {C,D,E} = R</code>. Irisan <code>R1 &cap; R2 = {C, D}</code>. Hitung closure <code>{C, D}<sup>+</sup></code>:</p>
           <ul class="step-ol">
@@ -347,6 +363,15 @@
           <button type="button" class="btn" id="reveal-q4-btn" aria-expanded="false" aria-controls="reveal-q4-panel">Lihat Ringkasan FD dan Skema Siap Tulis (Soal 4)</button>
         </div>
         <div class="answer-panel" id="reveal-q4-panel" hidden>
+          <h4>Panduan Pemula (Dari Nol)</h4>
+          <p><strong>Normalisasi</strong> adalah proses merapikan tabel berantakan menjadi beberapa tabel bersih agar tidak ada data ganda atau salah ubah. Alurnya selalu berurutan:</p>
+          <ol class="step-ol">
+            <li><strong>UNF:</strong> Bentuk mentah sesuai dokumen KHS (masih ada sel digabung/merge dan kolom hitungan).</li>
+            <li><strong>1NF:</strong> Buang kolom hitungan/laporan (<code>No, Nilai x SKS, Jumlah SKS, IP, Total Nilai</code>), lalu isi semua sel yang kosong akibat merge sehingga 1 sel = 1 nilai, dan tentukan Primary Key.</li>
+            <li><strong>2NF:</strong> Pisahkan kolom yang hanya bergantung pada <em>sebagian</em> Primary Key (contoh: nama mahasiswa hanya butuh <code>nim</code>, nama matkul hanya butuh <code>kode_mk</code>).</li>
+            <li><strong>3NF:</strong> Pisahkan kolom yang bergantung pada kolom bukan-key (contoh: <code>nama_dosen</code> bergantung pada <code>kode_dosen</code>, bukan langsung pada KHS).</li>
+            <li><strong>BCNF:</strong> Pastikan di setiap tabel hasil 3NF, semua penentu (sisi kiri panah) sudah merupakan Superkey tabel tersebut.</li>
+          </ol>
           <h4>Daftar FD Dasar Dokumen KHS</h4>
           <ul class="step-ol">
             <li><code>nim &rarr; nama_mhs, alamat, kode_fakultas</code></li>
