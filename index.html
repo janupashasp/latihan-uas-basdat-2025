@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplikasi latihan interaktif UAS Basis Data 2025/2026 FMIPA UGM KOM B: Superkey, Candidate Key, Bukti FD, Uji Dekomposisi Chase & Ullman, dan Normalisasi KHS.">
+  <title>Latihan UAS Basis Data 2025 - FMIPA UGM KOM B</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke materi latihan</a>
+
+  <header id="top" class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="title-block">
+          <h1>Latihan UAS Basis Data 2025</h1>
+          <p class="title-meta">FMIPA UGM KOM B, Jumat, 12 Desember 2025 (100 menit, Buku Terbuka, Drs. Medi, M.Kom)</p>
+        </div>
+
+        <div class="utility-bar">
+          <div class="timer-box" aria-label="Timer simulasi ujian">
+            <span class="timer-readout" id="timer-display" aria-live="off">100:00</span>
+            <button type="button" class="btn btn-sm btn-primary" id="timer-toggle">Mulai</button>
+            <button type="button" class="btn btn-sm" id="timer-reset">Reset</button>
+          </div>
+
+          <div class="progress-box">
+            <span>Progres: <span class="progress-count" id="progress-text">0 / 4 soal selesai</span></span>
+            <button type="button" class="btn btn-sm" id="progress-reset">Reset Progres</button>
+          </div>
+
+          <button type="button" class="btn" id="theme-toggle" aria-pressed="false">Mode Gelap</button>
+        </div>
+      </div>
+
+      <nav class="primary-nav" aria-label="Navigasi soal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#soal-1" data-nav-q="1">Soal 1: Key &amp; Closure <span class="nav-status" data-status-q="1">Belum</span></a></li>
+          <li><a class="nav-link" href="#soal-2" data-nav-q="2">Soal 2: Bukti FD <span class="nav-status" data-status-q="2">Belum</span></a></li>
+          <li><a class="nav-link" href="#soal-3" data-nav-q="3">Soal 3: Dekomposisi <span class="nav-status" data-status-q="3">Belum</span></a></li>
+          <li><a class="nav-link" href="#soal-4" data-nav-q="4">Soal 4: Normalisasi KHS <span class="nav-status" data-status-q="4">Belum</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container main-content">
+    <!-- SOAL 1 -->
+    <section id="soal-1" class="exam-section" aria-labelledby="heading-soal-1">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">CO-2: Ketergantungan Fungsional (Bobot 7,5%)</p>
+          <h2 id="heading-soal-1">Soal 1: Superkey dan Candidate Key</h2>
+        </div>
+        <button type="button" class="btn" id="complete-q1" data-complete-q="1" aria-pressed="false">Tandai Soal 1 Selesai</button>
+      </div>
+
+      <div class="prompt-box">
+        <p><span class="prompt-label">Naskah Soal:</span> Diberikan relasi <code>R = (A, B, C, D, E)</code> dengan himpunan Functional Dependency (FD): <code>F = { A &rarr; BC; CD &rarr; E; B &rarr; D; E &rarr; A }</code>.</p>
+        <p>(a) Tentukan Superkey dari R [5%]. (b) Tentukan Candidate Key dari R [2,5%].</p>
+      </div>
+
+      <div class="sub-block">
+        <h3>Latihan 1A: Pilih Semua Candidate Key dari R</h3>
+        <p class="muted-note">Centang himpunan atribut yang minimal dan closure-nya mencakup seluruh <code>{A, B, C, D, E}</code>.</p>
+        <div class="option-grid" id="ck-options" role="group" aria-label="Pilihan kandidat Candidate Key"></div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="ck-check">Periksa Jawaban</button>
+          <button type="button" class="btn" id="ck-reset">Ulangi</button>
+        </div>
+        <div class="feedback" id="ck-feedback" aria-live="polite"></div>
+      </div>
+
+      <div class="sub-block">
+        <h3>Simulator Closure (X<sup>+</sup>)</h3>
+        <p class="muted-note">Pilih kombinasi atribut awal untuk menjalankan algoritma closure langkah demi langkah terhadap <code>F</code>.</p>
+        <div class="option-grid" id="closure-attrs" role="group" aria-label="Pilih atribut awal untuk closure"></div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="closure-run">Hitung Closure</button>
+          <button type="button" class="btn" id="closure-clear">Kosongkan Pilihan</button>
+        </div>
+        <div id="closure-output" class="feedback" aria-live="polite"></div>
+      </div>
+
+      <div class="sub-block">
+        <h3>Penjelajah 27 Superkey</h3>
+        <p class="muted-note">Setiap superset dari minimal satu Candidate Key merupakan Superkey. Saring berdasarkan jumlah atribut atau cari kombinasi tertentu.</p>
+        <div class="filter-bar" id="sk-filters" role="group" aria-label="Filter ukuran Superkey">
+          <button type="button" class="filter-btn" data-sk-len="all" aria-pressed="true">Semua (27)</button>
+          <button type="button" class="filter-btn" data-sk-len="1" aria-pressed="false">1 atr (2)</button>
+          <button type="button" class="filter-btn" data-sk-len="2" aria-pressed="false">2 atr (9)</button>
+          <button type="button" class="filter-btn" data-sk-len="3" aria-pressed="false">3 atr (10)</button>
+          <button type="button" class="filter-btn" data-sk-len="4" aria-pressed="false">4 atr (5)</button>
+          <button type="button" class="filter-btn" data-sk-len="5" aria-pressed="false">5 atr (1)</button>
+        </div>
+        <div class="search-field">
+          <label for="sk-search">Cari huruf atribut (misal: BC):</label>
+          <input id="sk-search" class="text-input" type="text" placeholder="Ketik kombinasi, mis. BC" autocomplete="off">
+          <button type="button" class="btn btn-sm" id="sk-search-reset">Reset Filter</button>
+        </div>
+        <p class="muted-note" id="sk-count-info">Menampilkan 27 dari 27 Superkey (ditandai lebih tebal jika merupakan Candidate Key).</p>
+        <div class="chip-list" id="sk-list"></div>
+      </div>
+
+      <div class="reveal-wrap">
+        <div class="reveal-actions">
+          <button type="button" class="btn" id="reveal-q1-btn" aria-expanded="false" aria-controls="reveal-q1-panel">Lihat Kunci Jawaban Siap Tulis (Soal 1)</button>
+        </div>
+        <div class="answer-panel" id="reveal-q1-panel" hidden>
+          <h4>Langkah 1: Klasifikasi L / M / R / N</h4>
+          <p>Semua atribut (<code>A, B, C, D, E</code>) muncul di sisi kiri dan sisi kanan FD, sehingga <code>L = &empty;</code>, <code>R = &empty;</code>, <code>N = &empty;</code>, dan <code>M = {A, B, C, D, E}</code>.</p>
+          <h4>Langkah 2: Uji 1-Atribut dan 2-Atribut</h4>
+          <ul class="step-ol">
+            <li><code>A<sup>+</sup></code>: awal <code>{A}</code> &rarr; <code>A &rarr; BC</code> (<code>{A,B,C}</code>) &rarr; <code>B &rarr; D</code> (<code>{A,B,C,D}</code>) &rarr; <code>CD &rarr; E</code> (<code>{A,B,C,D,E}</code>). Jadi <code>{A}</code> adalah Candidate Key.</li>
+            <li><code>E<sup>+</sup></code>: awal <code>{E}</code> &rarr; <code>E &rarr; A</code> (<code>{A,E}</code>) &rarr; <code>A &rarr; BC</code> (<code>{A,B,C,E}</code>) &rarr; <code>B &rarr; D</code> (<code>{A,B,C,D,E}</code>). Jadi <code>{E}</code> adalah Candidate Key.</li>
+            <li><code>B<sup>+</sup> = {B, D}</code>, <code>C<sup>+</sup> = {C}</code>, <code>D<sup>+</sup> = {D}</code> (ketiganya bukan Superkey).</li>
+            <li>Uji 2-atribut tanpa <code>A</code> dan <code>E</code> (<code>BC, BD, CD</code>): <code>BD<sup>+</sup> = {B, D}</code> (bukan SK), sedangkan <code>BC<sup>+</sup> = {A, B, C, D, E}</code> (lewat <code>B &rarr; D</code>, <code>CD &rarr; E</code>, <code>E &rarr; A</code>) dan <code>CD<sup>+</sup> = {A, B, C, D, E}</code> (lewat <code>CD &rarr; E</code>, <code>E &rarr; A</code>, <code>A &rarr; BC</code>). Keduanya minimal.</li>
+          </ul>
+          <p><strong>Kesimpulan:</strong> (a) Terdapat <strong>27 Superkey</strong> (seluruh superset dari <code>A</code>, <code>E</code>, <code>BC</code>, atau <code>CD</code>). (b) <strong>Candidate Key = {A}, {E}, {B, C}, {C, D}</strong>.</p>
+          <p><strong>Catatan Koreksi:</strong> Pada sebagian catatan angkatan lama tertulis hanya 3 CK (<code>A, E, CD</code>). Pasangan <code>{B, C}</code> wajib disertakan karena <code>BC<sup>+</sup> = R</code> dan subset-nya (<code>B</code> maupun <code>C</code>) tidak penuh.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOAL 2 -->
+    <section id="soal-2" class="exam-section" aria-labelledby="heading-soal-2">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">CO-3: Desain Basis Data (Bagian dari 15%)</p>
+          <h2 id="heading-soal-2">Soal 2: Bukti Formal Aturan Functional Dependency</h2>
+        </div>
+        <button type="button" class="btn" id="complete-q2" data-complete-q="2" aria-pressed="false">Tandai Soal 2 Selesai</button>
+      </div>
+
+      <div class="prompt-box">
+        <p><span class="prompt-label">Naskah Soal:</span> Dengan menggunakan definisi Functional Dependencies (FD), buktikan aturan berikut:</p>
+        <p>a. Jika <code>&alpha; &rarr; &beta;</code>, maka <code>&gamma;&alpha; &rarr; &gamma;&beta;</code> (<strong>Augmentation</strong>).</p>
+        <p>b. Jika <code>&alpha; &rarr; &beta;&gamma;</code> berlaku, maka <code>&alpha; &rarr; &beta;</code> berlaku dan <code>&alpha; &rarr; &gamma;</code> berlaku (<strong>Decomposition</strong>).</p>
+      </div>
+
+      <div class="sub-block">
+        <h3>Latihan 2: Susun Urutan Langkah Bukti Formal</h3>
+        <p class="muted-note">Pilih bagian soal, lalu susun langkah dari awal asumsi hingga kesimpulan menggunakan tombol Naik atau Turun.</p>
+        <div class="tablist" role="tablist" aria-label="Pilih sub-soal pembuktian">
+          <button type="button" class="tab-btn" role="tab" id="tab-proof-a" aria-selected="true" aria-controls="proof-workspace" data-proof="a">2a. Augmentation</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-proof-b" aria-selected="false" aria-controls="proof-workspace" data-proof="b">2b. Decomposition</button>
+        </div>
+
+        <div id="proof-workspace" role="tabpanel" aria-labelledby="tab-proof-a">
+          <p class="muted-note" id="proof-goal"></p>
+          <ol class="proof-list" id="proof-list"></ol>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="proof-check">Periksa Urutan</button>
+            <button type="button" class="btn" id="proof-shuffle">Acak Ulang</button>
+          </div>
+          <div class="feedback" id="proof-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="reveal-wrap">
+        <div class="reveal-actions">
+          <button type="button" class="btn" id="reveal-q2-btn" aria-expanded="false" aria-controls="reveal-q2-panel">Lihat Kunci Jawaban Siap Tulis (Soal 2)</button>
+        </div>
+        <div class="answer-panel" id="reveal-q2-panel" hidden>
+          <div class="split-grid">
+            <div>
+              <h4>2a. Bukti Aturan Augmentation</h4>
+              <p><strong>Diketahui:</strong> <code>&alpha; &rarr; &beta;</code> berlaku pada relasi <code>R</code>.<br><strong>Akan dibuktikan:</strong> <code>&gamma;&alpha; &rarr; &gamma;&beta;</code> berlaku pada <code>R</code>.</p>
+              <ol class="step-ol">
+                <li>Ambil sembarang dua tupel <code>t<sub>1</sub></code> dan <code>t<sub>2</sub></code> di <code>r(R)</code> yang memenuhi <code>t<sub>1</sub>[&gamma;&alpha;] = t<sub>2</sub>[&gamma;&alpha;]</code>.</li>
+                <li>Karena kedua tupel sama pada gabungan atribut <code>&gamma;&alpha;</code>, maka berlaku <code>t<sub>1</sub>[&gamma;] = t<sub>2</sub>[&gamma;]</code> dan <code>t<sub>1</sub>[&alpha;] = t<sub>2</sub>[&alpha;]</code>.</li>
+                <li>Karena diketahui <code>&alpha; &rarr; &beta;</code> dan <code>t<sub>1</sub>[&alpha;] = t<sub>2</sub>[&alpha;]</code>, menurut definisi FD harus berlaku <code>t<sub>1</sub>[&beta;] = t<sub>2</sub>[&beta;]</code>.</li>
+                <li>Dari langkah (2) dan (3), diperoleh <code>t<sub>1</sub>[&gamma;] = t<sub>2</sub>[&gamma;]</code> sekaligus <code>t<sub>1</sub>[&beta;] = t<sub>2</sub>[&beta;]</code>, sehingga <code>t<sub>1</sub>[&gamma;&beta;] = t<sub>2</sub>[&gamma;&beta;]</code>.</li>
+                <li>Jadi setiap <code>t<sub>1</sub>, t<sub>2</sub></code> dengan <code>t<sub>1</sub>[&gamma;&alpha;] = t<sub>2</sub>[&gamma;&alpha;]</code> berakibat <code>t<sub>1</sub>[&gamma;&beta;] = t<sub>2</sub>[&gamma;&beta;]</code>. Terbukti <code>&gamma;&alpha; &rarr; &gamma;&beta;</code>.</li>
+              </ol>
+            </div>
+            <div>
+              <h4>2b. Bukti Aturan Decomposition</h4>
+              <p><strong>Diketahui:</strong> <code>&alpha; &rarr; &beta;&gamma;</code> berlaku pada relasi <code>R</code>.<br><strong>Akan dibuktikan:</strong> <code>&alpha; &rarr; &beta;</code> dan <code>&alpha; &rarr; &gamma;</code> berlaku pada <code>R</code>.</p>
+              <ol class="step-ol">
+                <li>Ambil sembarang dua tupel <code>t<sub>1</sub></code> dan <code>t<sub>2</sub></code> di <code>r(R)</code> yang memenuhi <code>t<sub>1</sub>[&alpha;] = t<sub>2</sub>[&alpha;]</code>.</li>
+                <li>Karena diketahui <code>&alpha; &rarr; &beta;&gamma;</code>, menurut definisi FD harus berlaku <code>t<sub>1</sub>[&beta;&gamma;] = t<sub>2</sub>[&beta;&gamma;]</code>.</li>
+                <li>Kesamaan tupel pada gabungan atribut <code>&beta;&gamma;</code> berarti sama pada tiap komponennya: <code>t<sub>1</sub>[&beta;] = t<sub>2</sub>[&beta;]</code> dan <code>t<sub>1</sub>[&gamma;] = t<sub>2</sub>[&gamma;]</code>.</li>
+                <li>Karena <code>t<sub>1</sub>[&alpha;] = t<sub>2</sub>[&alpha;] &rArr; t<sub>1</sub>[&beta;] = t<sub>2</sub>[&beta;]</code>, terbukti <code>&alpha; &rarr; &beta;</code>.</li>
+                <li>Karena <code>t<sub>1</sub>[&alpha;] = t<sub>2</sub>[&alpha;] &rArr; t<sub>1</sub>[&gamma;] = t<sub>2</sub>[&gamma;]</code>, terbukti <code>&alpha; &rarr; &gamma;</code>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOAL 3 -->
+    <section id="soal-3" class="exam-section" aria-labelledby="heading-soal-3">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">CO-3: Desain Basis Data (Bobot 7,5%: 4% + 3,5%)</p>
+          <h2 id="heading-soal-3">Soal 3: Uji Dekomposisi (Lossless dan Dependency Preservation)</h2>
+        </div>
+        <button type="button" class="btn" id="complete-q3" data-complete-q="3" aria-pressed="false">Tandai Soal 3 Selesai</button>
+      </div>
+
+      <div class="prompt-box">
+        <p><span class="prompt-label">Naskah Soal:</span> Diberikan relasi <code>R = (A, B, C, D, E)</code>, didekomposisi menjadi <code>R1 = (A, B, C, D)</code> dan <code>R2 = (C, D, E)</code>.</p>
+        <p>Dengan himpunan FD adalah <code>{ A &rarr; B; (C, D) &rarr; E; B &rarr; D; E &rarr; A }</code>. Ujilah apakah dekomposisi tersebut: (a) Lossless [Bobot 4%], dan (b) Dependency Preservation [Bobot 3,5%].</p>
+      </div>
+
+      <div class="sub-block">
+        <h3>Latihan 3A: Diagnosis Cepat Dekomposisi</h3>
+        <form id="decomp-quiz-form" novalidate>
+          <fieldset class="radio-fieldset">
+            <legend>1. Apa himpunan atribut irisan (R1 &cap; R2)?</legend>
+            <div class="radio-row">
+              <label class="radio-pill"><input type="radio" name="dq1" value="C"> <code>{C}</code></label>
+              <label class="radio-pill"><input type="radio" name="dq1" value="CD"> <code>{C, D}</code></label>
+              <label class="radio-pill"><input type="radio" name="dq1" value="DE"> <code>{D, E}</code></label>
+              <label class="radio-pill"><input type="radio" name="dq1" value="AB"> <code>{A, B}</code></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="radio-fieldset">
+            <legend>2. Apakah dekomposisi R menjadi R1 dan R2 bersifat Lossless?</legend>
+            <div class="radio-row">
+              <label class="radio-pill"><input type="radio" name="dq2" value="lossless"> Ya, Lossless (Join tidak menghasilkan tupel semu)</label>
+              <label class="radio-pill"><input type="radio" name="dq2" value="lossy"> Tidak, Lossy (Hilang informasi saat join)</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="radio-fieldset">
+            <legend>3. Apakah seluruh FD terjaga (Dependency Preserving)?</legend>
+            <div class="radio-row">
+              <label class="radio-pill"><input type="radio" name="dq3" value="yes"> Ya, semua FD terjaga di R1 dan R2</label>
+              <label class="radio-pill"><input type="radio" name="dq3" value="no"> Tidak, ada FD yang hilang</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="radio-fieldset">
+            <legend>4. Jika ada FD yang hilang, FD manakah yang tidak terjaga oleh gabungan proyeksi F1 &cup; F2?</legend>
+            <div class="radio-row">
+              <label class="radio-pill"><input type="radio" name="dq4" value="none"> Tidak ada yang hilang</label>
+              <label class="radio-pill"><input type="radio" name="dq4" value="A->B"> <code>A &rarr; B</code></label>
+              <label class="radio-pill"><input type="radio" name="dq4" value="CD->E"> <code>CD &rarr; E</code></label>
+              <label class="radio-pill"><input type="radio" name="dq4" value="E->A"> <code>E &rarr; A</code></label>
+            </div>
+          </fieldset>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Periksa Jawaban</button>
+            <button type="button" class="btn" id="dq-reset">Ulangi</button>
+          </div>
+          <div class="feedback" id="dq-feedback" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="sub-block">
+        <h3>Simulasi Tabel Chase Langkah demi Langkah (Uji Lossless)</h3>
+        <p class="muted-note">Simbol <code>a(X)</code> menandakan atribut dimiliki relasi; <code>b<sub>i</sub>(X)</code> menandakan atribut tidak ada di relasi ke-<code>i</code>. Dekomposisi terbukti Lossless jika minimal satu baris berubah menjadi penuh <code>a(...)</code>.</p>
+        <div class="stepper-bar">
+          <span class="step-badge" id="chase-step-title">Langkah 0 dari 3: Tabel Chase Awal</span>
+          <div class="btn-group">
+            <button type="button" class="btn btn-sm" id="chase-prev" disabled>Sebelumnya</button>
+            <button type="button" class="btn btn-sm btn-primary" id="chase-next">Berikutnya</button>
+            <button type="button" class="btn btn-sm" id="chase-reset">Ulang</button>
+          </div>
+        </div>
+        <p class="muted-note" id="chase-step-note"></p>
+        <div class="table-scroll" id="chase-table-wrap"></div>
+      </div>
+
+      <div class="sub-block">
+        <h3>Inspektor Proyeksi FD dan Uji Ullman (Dependency Preservation)</h3>
+        <p class="muted-note">Proyeksi lokal pada masing-masing tabel: <code>F1 (di R1) = { A &rarr; BD, B &rarr; D, BC &rarr; AD, CD &rarr; AB }</code> dan <code>F2 (di R2) = { E &rarr; D, CD &rarr; E }</code>. Pilih salah satu FD asli untuk melihat jejak uji Ullman:</p>
+        <div class="tablist" id="ullman-tabs" role="tablist" aria-label="Pilih FD untuk uji Ullman"></div>
+        <div id="ullman-detail" class="feedback" role="tabpanel" aria-live="polite"></div>
+      </div>
+
+      <div class="reveal-wrap">
+        <div class="reveal-actions">
+          <button type="button" class="btn" id="reveal-q3-btn" aria-expanded="false" aria-controls="reveal-q3-panel">Lihat Kunci Jawaban Siap Tulis (Soal 3)</button>
+        </div>
+        <div class="answer-panel" id="reveal-q3-panel" hidden>
+          <h4>3a. Uji Lossless [Bobot 4%]</h4>
+          <p>Syarat gabungan atribut terpenuhi: <code>R1 &cup; R2 = {A,B,C,D} &cup; {C,D,E} = R</code>. Irisan <code>R1 &cap; R2 = {C, D}</code>. Hitung closure <code>{C, D}<sup>+</sup></code>:</p>
+          <ul class="step-ol">
+            <li>Awal: <code>{C, D}</code></li>
+            <li>Pakai <code>CD &rarr; E</code>: <code>{C, D, E}</code></li>
+            <li>Pakai <code>E &rarr; A</code>: <code>{A, C, D, E}</code></li>
+            <li>Pakai <code>A &rarr; B</code>: <code>{A, B, C, D, E} = R</code></li>
+          </ul>
+          <p>Karena <code>(R1 &cap; R2)<sup>+</sup></code> mencakup <code>R2</code> (dan juga <code>R1</code>), serta tabel Chase berakhir dengan seluruh baris penuh <code>a(...)</code>, dekomposisi terbukti <strong>LOSSLESS</strong>.</p>
+          <h4>3b. Uji Dependency Preservation [Bobot 3,5%]</h4>
+          <p>Uji setiap FD asli dengan proyeksi <code>F1</code> (atribut <code>R1</code>) dan <code>F2</code> (atribut <code>R2</code>):</p>
+          <ul class="step-ol">
+            <li><code>A &rarr; B</code>: terjaga langsung oleh <code>F1</code> di <code>R1</code> (<code>{A} &rarr; {A,B,D}</code> memuat <code>B</code>).</li>
+            <li><code>CD &rarr; E</code>: terjaga langsung oleh <code>F2</code> di <code>R2</code> (<code>{C,D} &rarr; {C,D,E}</code> memuat <code>E</code>).</li>
+            <li><code>B &rarr; D</code>: terjaga langsung oleh <code>F1</code> di <code>R1</code> (<code>{B} &rarr; {B,D}</code> memuat <code>D</code>).</li>
+            <li><code>E &rarr; A</code>: mulai <code>hasil = {E}</code>. Di <code>R2</code> hanya ada <code>E &rarr; D</code> sehingga <code>hasil = {D, E}</code>. Saat diiriskan ke <code>R1</code> hanya membawa <code>{D}</code>, dan di <code>R1</code> tidak ada FD keluar dari <code>D</code>. Iterasi berhenti di <code>{D, E}</code> (tidak memuat <code>A</code>).</li>
+          </ul>
+          <p><strong>Kesimpulan:</strong> Dekomposisi bersifat <strong>Lossless</strong>, tetapi <strong>TIDAK Dependency-Preserving</strong> karena <code>E &rarr; A</code> hilang.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOAL 4 -->
+    <section id="soal-4" class="exam-section" aria-labelledby="heading-soal-4">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">CO-3: Normalisasi dalam Basis Data (Bobot 7,5%)</p>
+          <h2 id="heading-soal-4">Soal 4: Normalisasi Dokumen KHS (UNF hingga BCNF)</h2>
+        </div>
+        <button type="button" class="btn" id="complete-q4" data-complete-q="4" aria-pressed="false">Tandai Soal 4 Selesai</button>
+      </div>
+
+      <div class="prompt-box">
+        <p><span class="prompt-label">Naskah Soal:</span> Diberikan Kartu Hasil Studi (KHS) mahasiswa (Fakultas: <code>MIPA</code>, Alamat: <code>Jln. Diponegoro 21, Jakarta</code>, Nomor Mahasiswa: <code>035951</code>, Nama: <code>Ahmad Luthfi Harun</code>, Semester: <code>2</code>, Tahun: <code>2024</code>) berisi 8 mata kuliah dengan ringkasan Jumlah SKS <code>20</code>, Indeks Prestasi <code>3,68</code>, dan Total Nilai <code>73,50</code>.</p>
+        <p>Desain tabel Tidak Normal (UNF), Normal ke-1 (1NF), Normal ke-2 (2NF), Normal ke-3 (3NF), dan BCNF pada proses normalisasi KHS tersebut.</p>
+      </div>
+
+      <div class="sub-block">
+        <h3>Latihan 4A: Saring Atribut Turunan / Laporan (Derived Attributes)</h3>
+        <p class="muted-note">Sebelum masuk ke 1NF, pilih 5 kolom atau ringkasan dari dokumen KHS yang merupakan atribut turunan / nomor urut laporan sehingga <strong>tidak disimpan</strong> di tabel normal.</p>
+        <div class="option-grid-wide" id="derived-options" role="group" aria-label="Pilih atribut turunan dari KHS"></div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="derived-check">Periksa Pilihan</button>
+          <button type="button" class="btn" id="derived-reset">Ulangi</button>
+        </div>
+        <div class="feedback" id="derived-feedback" aria-live="polite"></div>
+      </div>
+
+      <div class="sub-block">
+        <h3>Penjelajah 5 Tahap Normalisasi KHS</h3>
+        <p class="muted-note">Gunakan tab di bawah untuk menelusuri transformasi skema beserta seluruh isi datanya dari UNF sampai pembuktian BCNF.</p>
+        <div class="tablist" id="norm-tabs" role="tablist" aria-label="Tahap normalisasi KHS">
+          <button type="button" class="tab-btn" role="tab" id="tab-norm-unf" aria-selected="true" aria-controls="norm-panel" data-norm="unf">1. UNF</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-norm-1nf" aria-selected="false" aria-controls="norm-panel" data-norm="1nf">2. 1NF</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-norm-2nf" aria-selected="false" aria-controls="norm-panel" data-norm="2nf">3. 2NF</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-norm-3nf" aria-selected="false" aria-controls="norm-panel" data-norm="3nf">4. 3NF</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-norm-bcnf" aria-selected="false" aria-controls="norm-panel" data-norm="bcnf">5. BCNF &amp; Skema</button>
+        </div>
+        <div id="norm-panel" role="tabpanel" aria-labelledby="tab-norm-unf"></div>
+      </div>
+
+      <div class="reveal-wrap">
+        <div class="reveal-actions">
+          <button type="button" class="btn" id="reveal-q4-btn" aria-expanded="false" aria-controls="reveal-q4-panel">Lihat Ringkasan FD dan Skema Siap Tulis (Soal 4)</button>
+        </div>
+        <div class="answer-panel" id="reveal-q4-panel" hidden>
+          <h4>Daftar FD Dasar Dokumen KHS</h4>
+          <ul class="step-ol">
+            <li><code>nim &rarr; nama_mhs, alamat, kode_fakultas</code></li>
+            <li><code>kode_fakultas &rarr; nama_fakultas</code></li>
+            <li><code>kode_mk &rarr; nama_mk, sks</code></li>
+            <li><code>kode_dosen &rarr; nama_dosen</code></li>
+            <li><code>(nim, semester, tahun) &harr; id_khs</code> (identitas KHS per semester)</li>
+            <li><code>(id_khs, kode_mk) &rarr; kode_dosen, nilai</code></li>
+          </ul>
+          <h4>Ringkasan Skema Final 3NF dan BCNF (6 Tabel)</h4>
+          <ol class="step-ol">
+            <li><code>FAKULTAS(<u>kode_fakultas</u>, nama_fakultas)</code></li>
+            <li><code>MAHASISWA(<u>nim</u>, nama_mhs, alamat, kode_fakultas FK)</code></li>
+            <li><code>MATA_KULIAH(<u>kode_mk</u>, nama_mk, sks)</code></li>
+            <li><code>DOSEN(<u>kode_dosen</u>, nama_dosen)</code></li>
+            <li><code>KHS(<u>id_khs</u>, nim FK, semester, tahun)</code> dengan Candidate Key tambahan <code>(nim, semester, tahun)</code></li>
+            <li><code>KHS_DETAIL(<u>id_khs FK</u>, <u>kode_mk FK</u>, kode_dosen FK, nilai)</code></li>
+          </ol>
+          <p>Pada setiap tabel di atas, seluruh FD nontrivial memiliki sisi kiri (determinan) berupa Superkey tabelnya masing-masing, sehingga skema sudah memenuhi <strong>BCNF</strong> tanpa perlu dekomposisi tambahan.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Materi dan data terverifikasi dari soal UAS Basis Data TA 2025/2026 FMIPA UGM KOM B.</span>
+      <a href="#top">Kembali ke atas</a>
+    </div>
+  </footer>
+</body>
+</html>

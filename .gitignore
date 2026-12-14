@@ -1,0 +1,10 @@
+# File sumber belajar & build PDF lokal (tidak ikut di-deploy ke GitHub Pages)
+*.pdf
+*.jpeg
+*.jpg
+*.png
+PPT BASDAT/
+build/
+design.md
+_site/
+.DS_Store
